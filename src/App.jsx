@@ -5,37 +5,37 @@ import { faThumbsUp } from "@fortawesome/free-solid-svg-icons";
 import "./App.css";
 
 function App() {
-  // Stores all fetched photos
+  
   const [photos, setPhotos] = useState([]);
 
-  // Tracks the current API page
+  
   const [page, setPage] = useState(1);
 
-  // Tracks loading status
+  
   const [loading, setLoading] = useState(false);
 
-  // Stores the like count for each photo
+  
   const [likes, setLikes] = useState({});
 
-  // Checks whether more photos are available
+  
   const [hasMore, setHasMore] = useState(true);
 
-  // Stores API errors
+  
   const [error, setError] = useState("");
 
-  // Used to retry a failed request
+  
   const [retryCount, setRetryCount] = useState(0);
 
-  // Prevents multiple API requests at the same time
+  
   const loadingRef = useRef(false);
 
-  // Keeps the latest hasMore value available to the observer
+ 
   const hasMoreRef = useRef(true);
 
-  // Reference to the bottom of the page
+  
   const observerRef = useRef(null);
 
-  // Fetch photos whenever page changes
+  
   useEffect(() => {
     const controller = new AbortController();
 
@@ -60,7 +60,7 @@ function App() {
           throw new Error("Invalid API response");
         }
 
-        // Append new photos to existing photos
+        
         setPhotos((previousPhotos) => {
           const existingIds = new Set(
             previousPhotos.map((photo) => photo.id)
@@ -99,7 +99,7 @@ function App() {
     };
   }, [page, retryCount]);
 
-  // Infinite scrolling
+  
   useEffect(() => {
     const currentElement = observerRef.current;
 
@@ -114,10 +114,10 @@ function App() {
           !loadingRef.current &&
           hasMoreRef.current
         ) {
-          // Lock requests until the current fetch completes
+          
           loadingRef.current = true;
 
-          // Load the next API page
+         
           setPage((previousPage) => previousPage + 1);
         }
       },
@@ -135,7 +135,7 @@ function App() {
     };
   }, []);
 
-  // Handle likes
+  
   const handleLike = (photoId) => {
     setLikes((previousLikes) => ({
       ...previousLikes,
@@ -143,7 +143,7 @@ function App() {
     }));
   };
 
-  // Retry failed API request
+  
   const handleRetry = () => {
     setRetryCount((previousCount) => previousCount + 1);
   };
